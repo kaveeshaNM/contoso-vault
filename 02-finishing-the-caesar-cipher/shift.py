@@ -1,15 +1,21 @@
 ALPHABET_SIZE = 26
 
-message = str(input("Message: "))  # "ABZ78"
+message = str(input("Message: "))
 key = int(input("Key: "))
 
 ciphertext = ""
 
 #Encryption
 for character in message: 
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z":           #capital
         shifted = ord(character) + key 
         if shifted > ord("Z"):
+            shifted -= ALPHABET_SIZE
+        ciphertext += chr(shifted)
+
+    elif "a" <= character <= "z":         #simple 
+        shifted = ord(character) + key 
+        if shifted > ord("z"):
             shifted -= ALPHABET_SIZE
         ciphertext += chr(shifted)
     else:
@@ -22,11 +28,20 @@ print("ciphertext: ",ciphertext)
 plaintext = ""
 
 for character in ciphertext: 
-    if "A" <= character <= "Z":
+    if "A" <= character <= "Z":     #for capital letters
         shifted = ord(character) - key  
         if shifted < ord("A"):
             shifted += ALPHABET_SIZE
         plaintext += chr(shifted)
+
+    elif "a" <= character <= "z":   #for simple letters 
+        shifted = ord(character) - key  
+        if shifted < ord("a"):
+            shifted += ALPHABET_SIZE
+        plaintext += chr(shifted)
+
     else:
         plaintext += character
-print("plaintext: ",plaintext)  
+print("plaintext: ",plaintext) 
+
+assert message == plaintext

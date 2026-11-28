@@ -1,14 +1,12 @@
-DAYS_IN_WEEK: int = 7
+DAYS_IN_WEEK = 7
 
-day: int = int(input("Day: "))
+DAY: int= int(input("Day: "))
 
-days_to_wait: int=  int(input("days to wait: "))
+DAYS_TO_WAIT:int = int(input("Days to wait: "))
 
-delivery_day = day + days_to_wait
+Delivery_day = DAY + DAYS_TO_WAIT
 
-if delivery_day > DAYS_IN_WEEK:
-    delivery_day -= DAYS_IN_WEEK
+if Delivery_day > 7:
+    Delivery_day = Delivery_day - DAYS_IN_WEEK
 
-print("delivery Day: ",delivery_day)
-
-assert 1 <= delivery_day <= 7
+print("Delivery day:" , Delivery_day)
